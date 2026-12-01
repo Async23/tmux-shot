@@ -7,11 +7,25 @@ Built for tmux users who need to share long terminal output as a single image.
 
 **English** | [简体中文](./README_zh.md)
 
-[![PyPI version](https://img.shields.io/pypi/v/tmux-shot)](https://pypi.org/project/tmux-shot/)
-[![Python versions](https://img.shields.io/pypi/pyversions/tmux-shot)](https://pypi.org/project/tmux-shot/)
-[![License](https://img.shields.io/github/license/Async23/tmux-shot)](https://github.com/Async23/tmux-shot/blob/main/LICENSE)
+[![CI](https://github.com/Async23/tmux-shot/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/Async23/tmux-shot/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Async23/tmux-shot?style=flat-square)](https://github.com/Async23/tmux-shot/releases/latest)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/github/license/Async23/tmux-shot?style=flat-square)](LICENSE)
 
 </div>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>One Half Dark</strong> (default)<br />
+      <img src="docs/assets/sample-dark.png" alt="tmux-shot sample rendered with One Half Dark theme showing ANSI truecolor, CJK alignment, and Unicode symbol fallback" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <strong>One Half Light</strong> (<code>--light</code>)<br />
+      <img src="docs/assets/sample-light.png" alt="tmux-shot sample rendered with One Half Light theme showing ANSI truecolor, CJK alignment, and Unicode symbol fallback" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ## Features
 
@@ -31,11 +45,11 @@ Built for tmux users who need to share long terminal output as a single image.
 **Requires Python 3.10+ and [Pillow](https://pillow.readthedocs.io/).**
 
 ```bash
-# From PyPI
-pip install tmux-shot
+# With uv (recommended, isolated tool environment)
+uv tool install git+https://github.com/Async23/tmux-shot.git
 
-# Or with pipx (isolated environment)
-pipx install tmux-shot
+# Or with pip
+pip install git+https://github.com/Async23/tmux-shot.git
 
 # From source
 git clone https://github.com/Async23/tmux-shot.git
@@ -192,7 +206,7 @@ Settings are resolved in this order (highest priority first):
 | PNG output | Yes | Yes | Yes | Yes | Yes |
 | SVG output | No | Yes | No | No | Yes |
 | Offline | Yes | Yes | Yes | Yes | No |
-| Install | pip | brew/go | cargo | brew/go | Web |
+| Install | uv / pip | brew/go | cargo | brew/go | Web |
 
 **tmux-shot** focuses on a niche the others don't cover well:
 
@@ -200,7 +214,7 @@ Settings are resolved in this order (highest priority first):
 - **ANSI + clipboard**: parses real terminal escape sequences AND supports clipboard I/O
 - **CJK-first**: double-width character alignment is a first-class feature
 - **Symbol-aware**: bitmap-hash tofu detection with automatic fallback fonts
-- **Zero config**: works immediately with `pip install`, no Go/Rust toolchain needed
+- **Zero config**: works immediately after installing from GitHub with `uv` or `pip`, no Go/Rust toolchain needed
 
 ## Architecture
 

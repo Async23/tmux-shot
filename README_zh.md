@@ -7,11 +7,25 @@
 
 [English](./README.md) | **简体中文**
 
-[![PyPI version](https://img.shields.io/pypi/v/tmux-shot)](https://pypi.org/project/tmux-shot/)
-[![Python versions](https://img.shields.io/pypi/pyversions/tmux-shot)](https://pypi.org/project/tmux-shot/)
-[![License](https://img.shields.io/github/license/Async23/tmux-shot)](https://github.com/Async23/tmux-shot/blob/main/LICENSE)
+[![CI](https://github.com/Async23/tmux-shot/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/Async23/tmux-shot/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Async23/tmux-shot?style=flat-square)](https://github.com/Async23/tmux-shot/releases/latest)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/github/license/Async23/tmux-shot?style=flat-square)](LICENSE)
 
 </div>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>One Half Dark</strong>（默认）<br />
+      <img src="docs/assets/sample-dark.png" alt="tmux-shot One Half Dark 渲染示例，展示 ANSI 真彩色、CJK 对齐与 Unicode 符号回退" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <strong>One Half Light</strong>（<code>--light</code>）<br />
+      <img src="docs/assets/sample-light.png" alt="tmux-shot One Half Light 渲染示例，展示 ANSI 真彩色、CJK 对齐与 Unicode 符号回退" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ## 功能特性
 
@@ -31,11 +45,11 @@
 **依赖：Python 3.10+ 和 [Pillow](https://pillow.readthedocs.io/)**
 
 ```bash
-# 从 PyPI 安装
-pip install tmux-shot
+# 使用 uv（推荐，独立工具环境）
+uv tool install git+https://github.com/Async23/tmux-shot.git
 
-# 使用 pipx（隔离环境）
-pipx install tmux-shot
+# 或使用 pip 从 GitHub 安装
+pip install git+https://github.com/Async23/tmux-shot.git
 
 # 从源码安装
 git clone https://github.com/Async23/tmux-shot.git
@@ -194,7 +208,7 @@ clipboard = false
 | PNG 输出 | Yes | Yes | Yes | Yes | Yes |
 | SVG 输出 | No | Yes | No | No | Yes |
 | 离线使用 | Yes | Yes | Yes | Yes | No |
-| 安装方式 | pip | brew/go | cargo | brew/go | Web |
+| 安装方式 | uv / pip | brew/go | cargo | brew/go | Web |
 
 **tmux-shot** 专注于其他工具覆盖不好的场景：
 
@@ -202,7 +216,7 @@ clipboard = false
 - **ANSI + 剪贴板**：解析真实终端转义序列，同时支持剪贴板输入输出
 - **CJK 优先**：双宽字符对齐是一等公民特性
 - **符号感知**：位图哈希 tofu 检测 + 自动回退字体
-- **零配置**：`pip install` 即可使用，无需 Go/Rust 工具链
+- **零配置**：通过 `uv` 或 `pip` 直接从 GitHub 安装即可使用，无需 Go/Rust 工具链
 
 ## 架构
 
